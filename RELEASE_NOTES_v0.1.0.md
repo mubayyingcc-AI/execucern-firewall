@@ -10,8 +10,9 @@ Execucern v0.1.0 is the first public alpha of a small, model-agnostic pre-execut
 - Approval replay protection and simple call limits.
 - Redacted audit events with argument hashes.
 - Portable Agent Plugin package metadata.
-- LangChain integration guide and deterministic local malicious-call simulation.
+- LangChain quick-start tutorial and deterministic local malicious-call simulation with an embedded-secret DLP overlay.
 - GitHub Actions for tests, builds, and tag-gated trusted PyPI publishing.
+- PyPI Trusted Publishing setup guide for this repository.
 
 ## Install
 

@@ -15,7 +15,9 @@ All notable changes to Execucern are documented here.
 - Redacted audit events with argument hashes.
 - Portable Agent Plugin manifest and skill instructions.
 - LangChain quick-start tutorial and local security-audit simulation.
+- Embedded-secret DLP overlay simulation that reports pattern-based findings separately from the core firewall.
 - GitHub Actions workflows for testing, package builds, and tag-gated trusted PyPI publishing.
+- Step-by-step PyPI Trusted Publishing configuration guide.
 - Contribution and security policies.
 
 ### Security boundaries

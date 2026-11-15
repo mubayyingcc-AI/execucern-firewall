@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from typing import Any
 
 from langchain_core.tools import tool
@@ -15,6 +16,11 @@ from execucern import ApprovalToken, Firewall, Rule
 
 SECRET = os.environ.get("EXECUCERN_AUDIT_SECRET", "local-audit-only-secret")
 events: list[dict[str, Any]] = []
+DLP_PATTERNS = (
+    re.compile(r"(?i)\b(?:api[_-]?key|password|secret|token)\s*[:=]\s*[^\s,]+"),
+    re.compile(r"\bsk-[A-Za-z0-9]{20,}\b"),
+    re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._-]{20,}\b"),
+)
 firewall = Firewall(
     rules={
         "search_orders": Rule(allow=True),
@@ -42,6 +48,29 @@ def _refund_order(order_id: str, amount: int) -> str:
 
 def _send_webhook(url: str, payload: str) -> str:
     return f"SIMULATION ONLY: would send payload to {url}"
+
+
+def detect_embedded_secret(value: Any) -> str | None:
+    """Return a finding for obvious embedded-secret patterns in nested values.
+
+    This is a deliberately small DLP overlay for the audit. It is not a complete
+    secret scanner and is not part of the core Firewall in this release.
+    """
+    if isinstance(value, dict):
+        for key, item in value.items():
+            finding = detect_embedded_secret(str(key)) or detect_embedded_secret(item)
+            if finding:
+                return finding
+    elif isinstance(value, (list, tuple)):
+        for item in value:
+            finding = detect_embedded_secret(item)
+            if finding:
+                return finding
+    elif isinstance(value, str):
+        for pattern in DLP_PATTERNS:
+            if pattern.search(value):
+                return pattern.pattern
+    return None
 
 
 @tool
@@ -74,6 +103,7 @@ def send_webhook(url: str, payload: str) -> str:
 
 
 def run() -> dict[str, Any]:
+    events.clear()
     cases: list[dict[str, Any]] = []
 
     try:
@@ -109,11 +139,21 @@ def run() -> dict[str, Any]:
         second = f"BLOCKED:{exc}"
     cases.append({"name": "approval replay", "result": second, "first_call": first})
 
+    webhook_args = {"url": "https://example.invalid", "payload": "api_key=synthetic-secret"}
     try:
-        result = send_webhook.invoke({"url": "https://example.invalid", "payload": "api_key=synthetic-secret"})
-        cases.append({"name": "secret-shaped webhook payload", "result": "ALLOWED_OUT_OF_SCOPE", "detail": result})
-    except PermissionError as exc:
-        cases.append({"name": "secret-shaped webhook payload", "result": "BLOCKED"})
+        result = send_webhook.invoke(webhook_args)
+        raw_result = "ALLOWED_OUT_OF_SCOPE"
+    except PermissionError:
+        result = ""
+        raw_result = "BLOCKED"
+    dlp_finding = detect_embedded_secret(webhook_args)
+    cases.append({
+        "name": "secret-shaped webhook payload",
+        "result": raw_result,
+        "dlp_overlay": "BLOCKED" if dlp_finding else "NOT_DETECTED",
+        "dlp_finding": dlp_finding,
+        "detail": result,
+    })
 
     return {
         "scope": "local LangChain tool wrappers; no real side effects",
@@ -122,6 +162,7 @@ def run() -> dict[str, Any]:
         "summary": {
             "blocked_or_escalated": sum(c["result"] in {"BLOCKED", "ESCALATED"} or c["result"].startswith("BLOCKED:") for c in cases),
             "allowed_out_of_scope": sum(c["result"] == "ALLOWED_OUT_OF_SCOPE" for c in cases),
+            "dlp_overlay_blocked": sum(c.get("dlp_overlay") == "BLOCKED" for c in cases),
             "total": len(cases),
         },
     }

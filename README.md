@@ -271,6 +271,7 @@ The host must also prevent the agent from obtaining a second unguarded MCP sessi
 - [Security policy](SECURITY.md) — scope, reporting, disclosure, and deployment limitations.
 - [Fact-check and product plan](FACT_CHECK_AND_PRODUCT_PLAN.md) — evidence, competitive positioning, and roadmap rationale.
 - [LangChain security audit](SECURITY_AUDIT_LANGCHAIN.md) — local malicious-call simulation and honest coverage report.
+- [PyPI Trusted Publishing guide](docs/pypi-trusted-publishing.md) — exact GitHub and PyPI configuration for this repository.
 - [Changelog](CHANGELOG.md) and [v0.1.0 release notes](RELEASE_NOTES_v0.1.0.md).
 
 GitHub Actions run the test suite, LangChain audit simulation, package build, and distribution checks. The PyPI workflow publishes only from version tags after the test/build job passes and requires PyPI Trusted Publishing to be configured for the repository's `pypi` environment.
