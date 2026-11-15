@@ -262,6 +262,15 @@ def call_mcp_tool(actor, name, arguments, approval=None):
 
 The host must also prevent the agent from obtaining a second unguarded MCP session or direct credential path.
 
+## Documentation
+
+- [LangChain quick-start](docs/quickstart-langchain.md) — wrap LangChain tools with the firewall and add exact-action approvals.
+- [Launch announcement](LAUNCH_ANNOUNCEMENT.md) — project positioning and the first developer CTA.
+- [X/Twitter thread](TWITTER_THREAD.md) — short-form launch copy.
+- [Contributing guide](CONTRIBUTING.md) — local setup, testing, review, and security-sensitive change expectations.
+- [Security policy](SECURITY.md) — scope, reporting, disclosure, and deployment limitations.
+- [Fact-check and product plan](FACT_CHECK_AND_PRODUCT_PLAN.md) — evidence, competitive positioning, and roadmap rationale.
+
 ## Security model and limitations
 
 Execucern is useful only when it is placed at the last trusted boundary before the side effect. It is not a complete security system. In particular, the MVP does not provide:
