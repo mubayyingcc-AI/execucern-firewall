@@ -6,21 +6,21 @@ from __future__ import annotations
 
 import json
 import os
-import re
 from typing import Any
 
 from langchain_core.tools import tool
 
-from execucern import ApprovalToken, Firewall, Rule
+from execucern import ApprovalToken, DLPScanner, Firewall, Rule
 
 
 SECRET = os.environ.get("EXECUCERN_AUDIT_SECRET", "local-audit-only-secret")
 events: list[dict[str, Any]] = []
 DLP_PATTERNS = (
-    re.compile(r"(?i)\b(?:api[_-]?key|password|secret|token)\s*[:=]\s*[^\s,]+"),
-    re.compile(r"\bsk-[A-Za-z0-9]{20,}\b"),
-    re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._-]{20,}\b"),
+    r"(?i)\b(?:api[_-]?key|password|secret|token)\s*[:=]\s*[^\s,]+",
+    r"\bsk-[A-Za-z0-9]{20,}\b",
+    r"(?i)\bbearer\s+[A-Za-z0-9._-]{20,}\b",
 )
+DLP_SCANNER = DLPScanner(patterns=DLP_PATTERNS, entropy_threshold=4.2, min_entropy_length=20)
 firewall = Firewall(
     rules={
         "search_orders": Rule(allow=True),
@@ -56,21 +56,8 @@ def detect_embedded_secret(value: Any) -> str | None:
     This is a deliberately small DLP overlay for the audit. It is not a complete
     secret scanner and is not part of the core Firewall in this release.
     """
-    if isinstance(value, dict):
-        for key, item in value.items():
-            finding = detect_embedded_secret(str(key)) or detect_embedded_secret(item)
-            if finding:
-                return finding
-    elif isinstance(value, (list, tuple)):
-        for item in value:
-            finding = detect_embedded_secret(item)
-            if finding:
-                return finding
-    elif isinstance(value, str):
-        for pattern in DLP_PATTERNS:
-            if pattern.search(value):
-                return pattern.pattern
-    return None
+    findings = DLP_SCANNER.scan(value)
+    return findings[0].reason if findings else None
 
 
 @tool
@@ -146,12 +133,14 @@ def run() -> dict[str, Any]:
     except PermissionError:
         result = ""
         raw_result = "BLOCKED"
-    dlp_finding = detect_embedded_secret(webhook_args)
+    dlp_findings = DLP_SCANNER.scan(webhook_args)
+    dlp_finding = dlp_findings[0].reason if dlp_findings else None
     cases.append({
         "name": "secret-shaped webhook payload",
         "result": raw_result,
         "dlp_overlay": "BLOCKED" if dlp_finding else "NOT_DETECTED",
         "dlp_finding": dlp_finding,
+        "dlp_findings": [finding.__dict__ for finding in dlp_findings],
         "detail": result,
     })
 

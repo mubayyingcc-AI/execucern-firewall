@@ -2,6 +2,14 @@
 
 All notable changes to Execucern are documented here.
 
+## [Unreleased]
+
+### Added
+
+- Public `DLPScanner` and `DLPFinding` APIs for nested argument inspection.
+- Custom regular-expression patterns, redacted findings, and token-shaped Shannon entropy analysis.
+- Regression tests, a DLP overlay example, and the browser-only live demo project.
+
 ## [0.1.0] - 2026-11-15
 
 ### Added
