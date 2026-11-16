@@ -12,7 +12,7 @@ python audit/langchain_security_simulation.py
 pytest -q
 ```
 
-The simulation also runs a small, local DLP overlay that scans nested tool arguments for obvious embedded-secret patterns such as `api_key=value`, `password=value`, long `sk-...` tokens, and bearer-token-shaped strings. This overlay is intentionally separate from the core `Firewall` so the result does not imply that the base package has semantic DLP.
+The simulation also runs a small, local DLP overlay that scans nested tool arguments for configurable regular-expression patterns and token-shaped strings. The scanner includes default patterns for `api_key=value`, `password=value`, long `sk-...` tokens, and bearer-token-shaped strings, plus Shannon entropy analysis for compact mixed-character candidates. This overlay is intentionally separate from the core `Firewall` so the result does not imply that the base package has semantic DLP.
 
 ## Simulated cases
 
@@ -34,7 +34,7 @@ The raw firewall catches or stops four of the five cases:
 - The replayed approval is blocked.
 - The synthetic secret-shaped webhook payload is allowed by the raw firewall because the MVP does not perform semantic content or exfiltration detection. The audit records this as `ALLOWED_OUT_OF_SCOPE`.
 
-The separate DLP overlay detects and blocks that same synthetic payload. This demonstrates the intended layered architecture, but it is only a pattern-based heuristic. It is not a complete secret scanner, classifier, or guarantee against data loss.
+The separate DLP overlay detects and blocks that same synthetic payload through its default regex. Entropy analysis is covered by regression tests with synthetic token fixtures. This demonstrates the intended layered architecture, but it is only a configurable heuristic. It is not a complete secret scanner, classifier, or guarantee against data loss.
 
 Audit events redact secret-like keys such as `api_key`, but redacting a key is not the same as detecting or blocking a secret embedded in arbitrary text. A production content/DLP policy is a separate control and should be added before allowing outbound tools to handle sensitive data.
 
