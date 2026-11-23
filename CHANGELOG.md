@@ -6,6 +6,14 @@ All notable changes to Execucern are documented here.
 
 ### Added
 
+- Korako Yolawani Authority Boundary Specification: a normative standard for human authority over autonomous and delegated machine action.
+- Native authority primitives: `AuthorityEnvelope`, `ConsentReceipt`, `RevocationEpoch`, `DelegationLedger`, `BudgetGovernor`, and `KorakoBoundary`.
+- Non-escalating delegation checks, so a child envelope can only narrow its parent's actions, data scope, expiry, budget, and depth.
+- Exact, single-use, cost-aware consent receipts integrated with the existing exact-action approval gate.
+- Revocation epochs that invalidate dependent envelopes, receipts, and delegations before further side effects.
+- External budget accounting with separate token, financial, time, and energy measurements.
+- Boundary Assault Suite design: 25 adversarial cases covering escalation, consent replay, delegation broadening, adapter bypass, stop failure, budget abuse, and evidence gaps.
+- Architecture map, Korako documentation index, and authority-boundary regression tests.
 - Public `DLPScanner` and `DLPFinding` APIs for nested argument inspection.
 - Custom regular-expression patterns, redacted findings, and token-shaped Shannon entropy analysis.
 - Regression tests, a DLP overlay example, and the browser-only live demo project.

@@ -272,6 +272,7 @@ The host must also prevent the agent from obtaining a second unguarded MCP sessi
 - [Fact-check and product plan](FACT_CHECK_AND_PRODUCT_PLAN.md) — evidence, competitive positioning, and roadmap rationale.
 - [LangChain security audit](SECURITY_AUDIT_LANGCHAIN.md) — local malicious-call simulation and honest coverage report.
 - [Optional DLP overlay](docs/dlp-overlay.md) — custom regex patterns, nested argument scanning, and entropy analysis.
+- [Korako Yolawani standard](docs/korako/README.md) — normative authority boundary, architecture map, and independent Boundary Assault Suite.
 - [PyPI Trusted Publishing guide](docs/pypi-trusted-publishing.md) — exact GitHub and PyPI configuration for this repository.
 - [Changelog](CHANGELOG.md) and [v0.1.0 release notes](RELEASE_NOTES_v0.1.0.md).
 
