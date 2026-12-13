@@ -36,9 +36,9 @@ def test_revocation_stops_descendant_execution():
 
 
 def test_consent_is_exact_and_single_use():
-    boundary, root, _, _ = make_boundary()
+    boundary, root, epoch, _ = make_boundary()
     args = {"order_id": "o-1", "amount": 20}
-    consent = ConsentReceipt.issue("human-1", "agent-1", "refund", args, int(time.time()) + 300, False, 20)
+    consent = ConsentReceipt.issue("human-1", "agent-1", "refund", args, int(time.time()) + 300, False, 20, epoch=epoch.current)
     assert boundary.execute(envelope=root, tool="refund", arguments=args, fn=lambda **_: "ok", consent=consent, cost_cents=20) == "ok"
     try:
         boundary.execute(envelope=root, tool="refund", arguments=args, fn=lambda **_: "replay", consent=consent)

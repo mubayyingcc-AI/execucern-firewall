@@ -48,3 +48,26 @@ jobs:
         with:
           name: python-distributions
           path: dist/
+
+  website-smoke:
+    name: Website smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked Node dependencies
+        run: npm ci --ignore-scripts
+      - name: Start website
+        run: node server.js > /tmp/execucern-web.log 2>&1 &
+        env:
+          PORT: 3187
+      - name: Check health and homepage
+        run: |
+          for attempt in {1..20}; do curl --fail --silent --show-error http://127.0.0.1:3187/health.txt && break || sleep 1; done
+          curl --fail --silent --show-error http://127.0.0.1:3187/ | grep -q "LIVE TOOL-CALL INTERCEPTOR"
+      - name: Show server log on failure
+        if: failure()
+        run: cat /tmp/execucern-web.log

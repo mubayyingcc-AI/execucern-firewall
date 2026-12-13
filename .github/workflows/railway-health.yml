@@ -1,0 +1,26 @@
+name: Railway health monitor
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/15 * * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    name: Check public Railway service
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check health endpoint
+        run: |
+          curl --fail --silent --show-error --location --max-time 20 \
+            https://execucern-firewall-production.up.railway.app/health.txt \
+            | grep -Fx 'Execucern Live Demo is ready.'
+      - name: Check homepage response
+        run: |
+          curl --fail --silent --show-error --location --max-time 20 \
+            https://execucern-firewall-production.up.railway.app/ \
+            | grep -q 'LIVE TOOL-CALL INTERCEPTOR'

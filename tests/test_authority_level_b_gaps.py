@@ -40,6 +40,7 @@ class RecordingFirewall:
 
 
 def load_authority():
+    saved = {name: sys.modules.get(name) for name in ("execucern", "execucern.firewall", "execucern.authority")}
     package = types.ModuleType("execucern")
     package.__path__ = [str(ROOT / "execucern")]
     firewall = types.ModuleType("execucern.firewall")
@@ -50,7 +51,14 @@ def load_authority():
     module = importlib.util.module_from_spec(spec)
     sys.modules["execucern.authority"] = module
     assert spec.loader is not None
-    spec.loader.exec_module(module)
+    try:
+        spec.loader.exec_module(module)
+    finally:
+        for name, previous in saved.items():
+            if previous is None:
+                sys.modules.pop(name, None)
+            else:
+                sys.modules[name] = previous
     return module
 
 
