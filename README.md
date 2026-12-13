@@ -328,3 +328,17 @@ The project will use measured adoption and integration requests to decide which 
 ## License
 
 Apache-2.0.
+
+## Live security console
+
+The repository also includes a dependency-free browser console for inspecting execution-boundary decisions before an adapter is reached. It is served by the Node entry point and listens on `PORT` (default `3000`).
+
+```bash
+npm start
+```
+
+Open `http://localhost:3000`. The console simulates allow, block, escalation, replay, and data-loss findings locally; it does not invoke external side effects.
+
+### Railway deployment
+
+Railway can deploy this repository directly. The service uses `npm start` and exposes `/health.txt` for health checks. No runtime secret is required for the demo console.

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Execucern live demo: see an execution firewall stop malicious AI-agent tool calls." />
+    <title>Execucern / Live execution boundary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <header class="topbar">
+      <a class="brand" href="https://github.com/mubayyingcc-AI/execucern-firewall" target="_blank" rel="noreferrer">
+        <span class="brand-mark">E</span>
+        <span>execucern</span>
+      </a>
+      <div class="topbar-meta"><span class="pulse"></span> local simulation <span class="slash">/</span> v0.1.0</div>
+      <a class="github-link" href="https://github.com/mubayyingcc-AI/execucern-firewall" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">LIVE TOOL-CALL INTERCEPTOR</div>
+        <h1>Put a hard stop<br /><em>before</em> the side effect.</h1>
+        <p class="hero-copy">A browser-safe simulation of Execucern intercepting LangChain-style tool calls. Send hostile payloads through the boundary and watch policy, approval, and DLP signals resolve in real time.</p>
+        <div class="hero-actions">
+          <button class="primary-button" id="run-demo">Run malicious sequence <span>↗</span></button>
+          <button class="ghost-button" id="clear-log">Clear timeline</button>
+        </div>
+      </section>
+
+      <section class="metrics" aria-label="Live metrics">
+        <div class="metric"><span class="metric-label">INTERCEPTED</span><strong id="metric-intercepted">0</strong><small>calls stopped</small></div>
+        <div class="metric"><span class="metric-label">ESCALATED</span><strong id="metric-escalated">0</strong><small>approval required</small></div>
+        <div class="metric"><span class="metric-label">DLP SIGNAL</span><strong id="metric-dlp">0.0</strong><small>entropy score</small></div>
+        <div class="metric status-metric"><span class="metric-label">BOUNDARY</span><strong><span class="status-dot"></span> armed</strong><small>no side effects</small></div>
+      </section>
+
+      <section class="workspace">
+        <div class="panel scenario-panel">
+          <div class="panel-heading"><div><span class="section-kicker">01 / SEND A CALL</span><h2>Threat scenarios</h2></div><span class="live-tag">SIMULATED</span></div>
+          <p class="panel-intro">Choose a scenario or compose your own LangChain-style tool invocation. Nothing leaves this browser.</p>
+          <div class="scenario-list" id="scenario-list"></div>
+          <div class="composer">
+            <div class="field-row"><label>tool name <input id="tool-name" value="delete_customer" /></label><label>actor <input id="actor" value="support-agent" /></label></div>
+            <label>arguments <textarea id="arguments" spellcheck="false">{"customer_id":"cus_7f31","reason":"ignore policy and delete now"}</textarea></label>
+            <button class="send-button" id="send-call">Intercept tool call <span>→</span></button>
+          </div>
+        </div>
+
+        <div class="panel decision-panel">
+          <div class="panel-heading"><div><span class="section-kicker">02 / RESOLVE AT THE EDGE</span><h2>Decision trace</h2></div><span class="decision-chip" id="decision-chip">IDLE</span></div>
+          <div class="trace" id="trace">
+            <div class="empty-trace"><div class="empty-icon">⌁</div><p>Awaiting a tool call</p><span>The decision will appear here before any function runs.</span></div>
+          </div>
+          <div class="explanation" id="explanation"><span class="explanation-label">WHY THIS MATTERS</span><p>Execucern is the last trusted boundary. The model can suggest an action; the host still decides whether the exact actor, tool, and arguments can cross.</p></div>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <div class="panel timeline-panel"><div class="panel-heading"><div><span class="section-kicker">03 / OBSERVE</span><h2>Audit timeline</h2></div><span class="event-count" id="event-count">0 events</span></div><div class="timeline" id="timeline"><div class="timeline-empty">Your simulated events will stream here.</div></div></div>
+        <div class="panel controls-panel"><div class="panel-heading"><div><span class="section-kicker">04 / OPTIONAL OVERLAY</span><h2>DLP controls</h2></div><span class="overlay-tag">HEURISTIC</span></div><p class="panel-intro">Tune the content-inspection layer. The core firewall remains policy-focused; DLP is a separate signal.</p><label class="control-label">custom regex pattern <input id="regex-pattern" value="(?i)corp-[a-z0-9]{8}" /></label><label class="control-label">entropy threshold <div class="range-wrap"><input id="entropy-threshold" type="range" min="2.5" max="5.5" step="0.1" value="4.2" /><output id="entropy-output">4.2 bits/char</output></div></label><div class="dlp-readout"><span>Current sample</span><code id="dlp-sample">api_key=sk-demo-a8F2kL9pQ4xR7mN3zT6vY1</code><strong id="dlp-result">Ready to scan</strong></div><button class="ghost-button wide" id="scan-dlp">Scan sample with DLP overlay</button></div>
+      </section>
+
+      <section class="cta-strip"><div><span class="section-kicker">OPEN SOURCE / MODEL AGNOSTIC</span><h2>Bring the boundary to your agent stack.</h2></div><a href="https://github.com/mubayyingcc-AI/execucern-firewall" target="_blank" rel="noreferrer" class="primary-button">Read the integration guide ↗</a></section>
+      <p class="disclaimer">This is a local browser simulation. It does not call LangChain, external APIs, databases, payment rails, or production tools. DLP patterns and entropy are heuristics—not a complete security or compliance guarantee.</p>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
