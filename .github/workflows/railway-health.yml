@@ -23,4 +23,12 @@ jobs:
         run: |
           curl --fail --silent --show-error --location --max-time 20 \
             https://execucern-firewall-production.up.railway.app/ \
-            | grep -q 'LIVE TOOL-CALL INTERCEPTOR'
+            | grep -q 'LIVE EXECUTION CONTROL PLANE'
+      - name: Check backend health API
+        run: |
+          curl --fail --silent --show-error --location --max-time 20 \
+            https://execucern-firewall-production.up.railway.app/api/health \
+            | grep -q '"ok":true'
+          curl --fail --silent --show-error --location --max-time 20 \
+            https://execucern-firewall-production.up.railway.app/api/health \
+            | grep -q '"signing":"configured"'
