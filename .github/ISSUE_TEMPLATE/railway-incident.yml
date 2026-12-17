@@ -1,0 +1,52 @@
+name: Railway monitoring incident
+description: Record and triage a Railway health or persistence incident
+title: "[Incident] "
+labels:
+  - railway-incident
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for a production health, latency, signing, or persistence incident. Do not include signing secrets or partnership contents.
+  - type: input
+    id: workflow-run
+    attributes:
+      label: Monitoring workflow run
+      description: Paste the GitHub Actions run URL.
+      placeholder: https://github.com/…/actions/runs/…
+    validations:
+      required: true
+  - type: dropdown
+    id: symptom
+    attributes:
+      label: Observed symptom
+      options:
+        - Readiness failure
+        - Homepage marker failure
+        - Backend health failure
+        - Persistence is memory or memory-fallback
+        - Signing is not configured
+        - Latency or timeout spike
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Include timestamps, deployment ID, edge headers, and non-secret health output.
+      placeholder: |
+        Observed at:
+        Deployment ID:
+        X-Railway-Edge:
+        X-Railway-Upstream-Zone:
+        Safe health output:
+    validations:
+      required: true
+  - type: textarea
+    id: mitigation
+    attributes:
+      label: Mitigation and follow-up
+      description: Record containment, verification, and next action.
+    validations:
+      required: true

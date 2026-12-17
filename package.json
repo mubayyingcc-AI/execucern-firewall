@@ -8,6 +8,7 @@
     "start": "node server.js",
     "test": "node --test tests/server.test.mjs",
     "loadtest": "node scripts/load-test.mjs",
-    "persistence:stress": "node scripts/persistence-stress-test.mjs"
+    "persistence:stress": "node scripts/persistence-stress-test.mjs",
+    "soak": "node scripts/soak-test.mjs"
   }
 }

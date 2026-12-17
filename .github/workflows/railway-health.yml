@@ -104,3 +104,45 @@ jobs:
               });
               core.info(`Created incident issue #${created.data.number}`);
             }
+
+  pager:
+    name: Route incident to PagerDuty when configured
+    needs: health
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger or resolve PagerDuty incident
+        env:
+          PAGERDUTY_ROUTING_KEY: ${{ secrets.PAGERDUTY_ROUTING_KEY }}
+          HEALTH_RESULT: ${{ needs.health.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          if [ -z "$PAGERDUTY_ROUTING_KEY" ]; then
+            echo 'PAGERDUTY_ROUTING_KEY is not configured; GitHub Issue routing remains active.'
+            exit 0
+          fi
+          if [ "$HEALTH_RESULT" = failure ]; then
+            action=trigger
+            severity=critical
+            summary='Execucern Railway health monitor failed'
+          else
+            action=resolve
+            severity=info
+            summary='Execucern Railway health monitor recovered'
+          fi
+          payload=$(jq -n \
+            --arg routing_key "$PAGERDUTY_ROUTING_KEY" \
+            --arg action "$action" \
+            --arg dedup_key "execucern-railway-health" \
+            --arg summary "$summary" \
+            --arg severity "$severity" \
+            --arg source "$GITHUB_REPOSITORY" \
+            --arg run_url "$RUN_URL" \
+            --arg commit "$COMMIT_SHA" \
+            '{routing_key:$routing_key,event_action:$action,dedup_key:$dedup_key,payload:{summary:$summary,source:$source,severity:$severity,timestamp:(now|todate),custom_details:{workflow_run:$run_url,commit:$commit}}}')
+          curl --fail --silent --show-error --max-time 20 \
+            -H 'Content-Type: application/json' \
+            -X POST https://events.pagerduty.com/v2/enqueue \
+            -d "$payload"
