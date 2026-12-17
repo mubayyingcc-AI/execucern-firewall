@@ -69,7 +69,7 @@ jobs:
       - name: Check health and homepage
         run: |
           for attempt in {1..20}; do curl --fail --silent --show-error http://127.0.0.1:3187/health.txt && break || sleep 1; done
-          curl --fail --silent --show-error http://127.0.0.1:3187/ | grep -q "LIVE TOOL-CALL INTERCEPTOR"
+          curl --fail --silent --show-error http://127.0.0.1:3187/ | grep -q "LIVE EXECUTION CONTROL PLANE"
           curl --fail --silent --show-error http://127.0.0.1:3187/api/health | grep -q '"ok":true'
           curl --fail --silent --show-error http://127.0.0.1:3187/api/products | grep -q 'execution-guard'
       - name: Show server log on failure
