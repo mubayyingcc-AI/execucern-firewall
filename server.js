@@ -19,6 +19,7 @@ const DATA_DIR = process.env.DATA_DIR ? normalize(process.env.DATA_DIR) : null;
 const storeFile = DATA_DIR ? join(DATA_DIR, 'store.json') : null;
 const signingSecret = process.env.CONSOLE_SIGNING_SECRET || randomBytes(32).toString('hex');
 const signingMode = process.env.CONSOLE_SIGNING_SECRET ? 'configured' : 'ephemeral';
+let persistenceQueue = Promise.resolve();
 
 const products = [
   {
@@ -58,6 +59,8 @@ let store = structuredClone(defaultStore);
 let persistence = DATA_DIR ? 'file' : 'memory';
 
 function json(response, status, payload) {
+  const duration = response.__requestStartedAt ? performance.now() - response.__requestStartedAt : 0;
+  response.setHeader('Server-Timing', `app;dur=${duration.toFixed(1)}`);
   response.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
@@ -110,16 +113,19 @@ async function loadStore() {
 
 async function persistStore() {
   if (!storeFile) return;
-  try {
-    await mkdir(dirname(storeFile), { recursive: true });
-    const temporary = `${storeFile}.${process.pid}.tmp`;
-    await writeFile(temporary, JSON.stringify(store, null, 2), 'utf8');
-    await rename(temporary, storeFile);
-    persistence = 'file';
-  } catch (error) {
-    persistence = 'memory-fallback';
-    console.warn(`Store write fell back to memory: ${error.message}`);
-  }
+  persistenceQueue = persistenceQueue.then(async () => {
+    try {
+      await mkdir(dirname(storeFile), { recursive: true });
+      const temporary = `${storeFile}.${process.pid}.${randomBytes(8).toString('hex')}.tmp`;
+      await writeFile(temporary, JSON.stringify(store, null, 2), 'utf8');
+      await rename(temporary, storeFile);
+      persistence = 'file';
+    } catch (error) {
+      persistence = 'memory-fallback';
+      console.warn(`Store write fell back to memory: ${error.message}`);
+    }
+  });
+  return persistenceQueue;
 }
 
 async function readBody(request) {
@@ -202,6 +208,7 @@ async function api(request, response, pathname) {
 
 export function createServer() {
   return http.createServer(async (request, response) => {
+    response.__requestStartedAt = performance.now();
     const pathname = new URL(request.url || '/', 'http://localhost').pathname;
     response.setHeader('X-Content-Type-Options', 'nosniff');
     response.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -212,6 +219,8 @@ export function createServer() {
       const file = normalize(join(publicRoot, requested));
       if (!file.startsWith(publicRoot)) return response.writeHead(403).end('Forbidden');
       const body = await readFile(file);
+      const duration = performance.now() - response.__requestStartedAt;
+      response.setHeader('Server-Timing', `app;dur=${duration.toFixed(1)}`);
       response.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
       if (request.method !== 'HEAD') response.end(body); else response.end();
     } catch (error) {

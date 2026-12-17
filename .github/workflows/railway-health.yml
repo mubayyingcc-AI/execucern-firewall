@@ -28,10 +28,10 @@ jobs:
         run: |
           curl --fail --silent --show-error --location --max-time 20 \
             https://execucern-firewall-production.up.railway.app/api/health \
-            | grep -q '"ok":true'
-          curl --fail --silent --show-error --location --max-time 20 \
-            https://execucern-firewall-production.up.railway.app/api/health \
-            | grep -q '"signing":"configured"'
+            | tee /tmp/execucern-health.json
+          grep -q '"ok":true' /tmp/execucern-health.json
+          grep -q '"signing":"configured"' /tmp/execucern-health.json
+          grep -q '"persistence":"file"' /tmp/execucern-health.json
 
   notify:
     name: Create or update incident notification
@@ -57,7 +57,7 @@ jobs:
               `Commit: ${context.sha}`,
               `Observed at: ${new Date().toISOString()}`,
               '',
-              'Investigate `/health.txt`, the homepage marker, and `/api/health` before closing this incident.',
+              'Investigate `/health.txt`, the homepage marker, and `/api/health` before closing this incident. A persistence value other than `file` is a durability incident and requires immediate review.',
             ].join('\n');
 
             try {

@@ -24,6 +24,7 @@ async function request(path, options) {
 test('health reports a live backend without exposing signing material', async () => {
   const { response, body } = await request('/api/health');
   assert.equal(response.status, 200);
+  assert.match(response.headers.get('server-timing'), /app;dur=/);
   assert.equal(body.ok, true);
   assert.equal(body.service, 'execucern-control-plane');
   assert.ok(['configured', 'ephemeral'].includes(body.signing));
