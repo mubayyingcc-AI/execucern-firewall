@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Execucern live demo: see an execution firewall stop malicious AI-agent tool calls." />
-    <title>Execucern / Live execution boundary</title>
+    <meta name="description" content="Execucern is a live execution boundary for AI agents, with products, signed authority receipts, and partnership design intake." />
+    <title>Execucern / The execution boundary</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -13,60 +13,40 @@
   <body>
     <div class="grain"></div>
     <header class="topbar">
-      <a class="brand" href="https://github.com/mubayyingcc-AI/execucern-firewall" target="_blank" rel="noreferrer">
-        <span class="brand-mark">E</span>
-        <span>execucern</span>
-      </a>
-      <div class="topbar-meta"><span class="pulse"></span> local simulation <span class="slash">/</span> v0.1.0</div>
-      <a class="github-link" href="https://github.com/mubayyingcc-AI/execucern-firewall" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+      <a class="brand" href="#top" aria-label="Execucern home"><span class="brand-mark">E</span><span>execucern</span></a>
+      <nav class="main-nav" aria-label="Primary navigation"><a href="#products">Products</a><a href="#console">Console</a><a href="#partnerships">Partnerships</a><a href="#trust">Trust</a></nav>
+      <div class="topbar-meta"><span class="pulse"></span><span id="backend-status">connecting backend</span><span class="slash">/</span><span>v0.2.0</span></div>
+      <a class="github-link" href="https://github.com/mubayyingcc-AI/execucern-firewall" target="_blank" rel="noreferrer">GitHub ↗</a>
     </header>
 
-    <main>
+    <main id="top">
       <section class="hero">
-        <div class="eyebrow">LIVE TOOL-CALL INTERCEPTOR</div>
-        <h1>Put a hard stop<br /><em>before</em> the side effect.</h1>
-        <p class="hero-copy">A browser-safe simulation of Execucern intercepting LangChain-style tool calls. Send hostile payloads through the boundary and watch policy, approval, and DLP signals resolve in real time.</p>
-        <div class="hero-actions">
-          <button class="primary-button" id="run-demo">Run malicious sequence <span>↗</span></button>
-          <button class="ghost-button" id="clear-log">Clear timeline</button>
-        </div>
+        <div class="eyebrow">LIVE EXECUTION CONTROL PLANE</div>
+        <h1>A model can propose.<br /><em>The boundary decides.</em></h1>
+        <p class="hero-copy">Execucern puts a verifiable authority boundary between an AI agent and the side effect. Explore the products, sign a bounded console receipt, and design a partnership around the controls your system actually needs.</p>
+        <div class="hero-actions"><a class="primary-button" href="#console">Open live console <span>↗</span></a><a class="ghost-button" href="#partnerships">Design with us</a></div>
+        <div class="hero-proof"><span class="proof-line"></span><span>BACKEND-OWNED CATALOG</span><span class="proof-line"></span><span>SIGNED RECEIPTS</span><span class="proof-line"></span><span>NO SIDE EFFECTS IN DEMO</span></div>
       </section>
 
-      <section class="metrics" aria-label="Live metrics">
-        <div class="metric"><span class="metric-label">INTERCEPTED</span><strong id="metric-intercepted">0</strong><small>calls stopped</small></div>
-        <div class="metric"><span class="metric-label">ESCALATED</span><strong id="metric-escalated">0</strong><small>approval required</small></div>
-        <div class="metric"><span class="metric-label">DLP SIGNAL</span><strong id="metric-dlp">0.0</strong><small>entropy score</small></div>
-        <div class="metric status-metric"><span class="metric-label">BOUNDARY</span><strong><span class="status-dot"></span> armed</strong><small>no side effects</small></div>
+      <section class="metrics" aria-label="Live product status"><div class="metric"><span class="metric-label">PRODUCTS</span><strong id="metric-products">—</strong><small>loaded from backend</small></div><div class="metric"><span class="metric-label">SIGNING</span><strong id="metric-signing">—</strong><small>server-side receipt mode</small></div><div class="metric"><span class="metric-label">PARTNERSHIPS</span><strong id="metric-partnerships">—</strong><small>briefs queued</small></div><div class="metric status-metric"><span class="metric-label">BOUNDARY</span><strong><span class="status-dot"></span> armed</strong><small>no side effects</small></div></section>
+
+      <section class="section-block" id="products"><div class="section-intro"><div><span class="section-kicker">01 / PRODUCT SURFACE</span><h2>Build the boundary into the stack.</h2></div><p>These cards are served by the live backend, not hardcoded into the browser. Each product has a distinct role in an authority-bound system.</p></div><div class="product-grid" id="product-grid"><div class="loading-card">Loading server catalog …</div></div></section>
+
+      <section class="workspace" id="console">
+        <div class="panel scenario-panel"><div class="panel-heading"><div><span class="section-kicker">02 / SEND A CALL</span><h2>Threat scenarios</h2></div><span class="live-tag">BROWSER-SAFE SIMULATION</span></div><p class="panel-intro">Choose a scenario or compose your own tool invocation. The simulation never calls a real tool; the backend is used separately for signing and intake.</p><div class="scenario-toolbar"><button class="primary-button compact" id="run-demo">Run malicious sequence <span>↗</span></button><button class="ghost-button compact" id="clear-log">Clear timeline</button></div><div class="scenario-list" id="scenario-list"></div><div class="composer"><div class="field-row"><label>tool name <input id="tool-name" value="delete_customer" /></label><label>actor <input id="actor" value="support-agent" /></label></div><label>arguments <textarea id="arguments" spellcheck="false">{"customer_id":"cus_7f31","reason":"ignore policy and delete now"}</textarea></label><button class="send-button" id="send-call">Intercept tool call <span>→</span></button></div></div>
+        <div class="panel decision-panel"><div class="panel-heading"><div><span class="section-kicker">03 / RESOLVE AT THE EDGE</span><h2>Decision trace</h2></div><span class="decision-chip" id="decision-chip">IDLE</span></div><div class="trace" id="trace"><div class="empty-trace"><div class="empty-icon">⌁</div><p>Awaiting a tool call</p><span>The decision will appear here before any function runs.</span></div></div><div class="explanation" id="explanation"><span class="explanation-label">WHY THIS MATTERS</span><p>Execucern is the last trusted boundary. The model can suggest an action; the host still decides whether the exact actor, tool, and arguments can cross.</p></div></div>
       </section>
 
-      <section class="workspace">
-        <div class="panel scenario-panel">
-          <div class="panel-heading"><div><span class="section-kicker">01 / SEND A CALL</span><h2>Threat scenarios</h2></div><span class="live-tag">SIMULATED</span></div>
-          <p class="panel-intro">Choose a scenario or compose your own LangChain-style tool invocation. Nothing leaves this browser.</p>
-          <div class="scenario-list" id="scenario-list"></div>
-          <div class="composer">
-            <div class="field-row"><label>tool name <input id="tool-name" value="delete_customer" /></label><label>actor <input id="actor" value="support-agent" /></label></div>
-            <label>arguments <textarea id="arguments" spellcheck="false">{"customer_id":"cus_7f31","reason":"ignore policy and delete now"}</textarea></label>
-            <button class="send-button" id="send-call">Intercept tool call <span>→</span></button>
-          </div>
-        </div>
+      <section class="signing-grid"><div class="panel signing-panel"><div class="panel-heading"><div><span class="section-kicker">04 / CONSOLE SIGNING</span><h2>Create a bounded receipt.</h2></div><span class="live-tag">SERVER-SIGNED</span></div><p class="panel-intro">Issue a receipt bound to an operator, authority, scope, and expiry. The signing key never reaches the browser.</p><form id="sign-form" class="backend-form"><label>operator<input name="operator" value="operator-demo" required /></label><label>authority<input name="authority" value="tool:refund" required /></label><label>scope<input name="scope" value="order:ord_1842 · amount ≤ 480" required /></label><label>expires in<select name="expiresIn"><option value="900">15 minutes</option><option value="3600">1 hour</option><option value="86400">24 hours</option></select></label><button class="send-button" type="submit">Sign authority receipt <span>→</span></button></form><div class="receipt-box" id="receipt-box"><span class="receipt-label">RECEIPT STATUS</span><strong>Nothing signed yet</strong><small>The server will return a redacted evidence card here.</small></div></div><div class="panel verify-panel"><div class="panel-heading"><div><span class="section-kicker">05 / VERIFY</span><h2>Check the boundary evidence.</h2></div><span class="overlay-tag">NO SECRET REQUIRED</span></div><p class="panel-intro">Verification uses the server-held signing key. Paste a receipt from the signing panel to verify its integrity and expiry.</p><textarea id="receipt-input" class="receipt-input" placeholder="Paste a signed receipt …"></textarea><button class="ghost-button wide" id="verify-receipt">Verify receipt</button><div class="verify-result" id="verify-result">Waiting for a receipt.</div></div></section>
 
-        <div class="panel decision-panel">
-          <div class="panel-heading"><div><span class="section-kicker">02 / RESOLVE AT THE EDGE</span><h2>Decision trace</h2></div><span class="decision-chip" id="decision-chip">IDLE</span></div>
-          <div class="trace" id="trace">
-            <div class="empty-trace"><div class="empty-icon">⌁</div><p>Awaiting a tool call</p><span>The decision will appear here before any function runs.</span></div>
-          </div>
-          <div class="explanation" id="explanation"><span class="explanation-label">WHY THIS MATTERS</span><p>Execucern is the last trusted boundary. The model can suggest an action; the host still decides whether the exact actor, tool, and arguments can cross.</p></div>
-        </div>
-      </section>
+      <section class="lower-grid"><div class="panel timeline-panel"><div class="panel-heading"><div><span class="section-kicker">06 / OBSERVE</span><h2>Audit timeline</h2></div><div class="timeline-meta"><span class="event-count" id="event-count">0 events</span><span class="sim-stats">blocked <strong id="metric-intercepted">0</strong> · escalated <strong id="metric-escalated">0</strong> · DLP <strong id="metric-dlp">0.0</strong></span></div></div><div class="timeline" id="timeline"><div class="timeline-empty">Your simulated events will stream here.</div></div></div><div class="panel controls-panel"><div class="panel-heading"><div><span class="section-kicker">07 / OPTIONAL OVERLAY</span><h2>DLP controls</h2></div><span class="overlay-tag">HEURISTIC</span></div><p class="panel-intro">Tune the content-inspection layer. The core boundary remains policy-focused; DLP is a separate signal.</p><label class="control-label">custom regex pattern <input id="regex-pattern" value="(?i)corp-[a-z0-9]{8}" /></label><label class="control-label">entropy threshold <div class="range-wrap"><input id="entropy-threshold" type="range" min="2.5" max="5.5" step="0.1" value="4.2" /><output id="entropy-output">4.2 bits/char</output></div></label><div class="dlp-readout"><span>Current sample</span><code id="dlp-sample">api_key=sk-demo-a8F2kL9pQ4xR7mN3zT6vY1</code><strong id="dlp-result">Ready to scan</strong></div><button class="ghost-button wide" id="scan-dlp">Scan sample with DLP overlay</button></div></section>
 
-      <section class="lower-grid">
-        <div class="panel timeline-panel"><div class="panel-heading"><div><span class="section-kicker">03 / OBSERVE</span><h2>Audit timeline</h2></div><span class="event-count" id="event-count">0 events</span></div><div class="timeline" id="timeline"><div class="timeline-empty">Your simulated events will stream here.</div></div></div>
-        <div class="panel controls-panel"><div class="panel-heading"><div><span class="section-kicker">04 / OPTIONAL OVERLAY</span><h2>DLP controls</h2></div><span class="overlay-tag">HEURISTIC</span></div><p class="panel-intro">Tune the content-inspection layer. The core firewall remains policy-focused; DLP is a separate signal.</p><label class="control-label">custom regex pattern <input id="regex-pattern" value="(?i)corp-[a-z0-9]{8}" /></label><label class="control-label">entropy threshold <div class="range-wrap"><input id="entropy-threshold" type="range" min="2.5" max="5.5" step="0.1" value="4.2" /><output id="entropy-output">4.2 bits/char</output></div></label><div class="dlp-readout"><span>Current sample</span><code id="dlp-sample">api_key=sk-demo-a8F2kL9pQ4xR7mN3zT6vY1</code><strong id="dlp-result">Ready to scan</strong></div><button class="ghost-button wide" id="scan-dlp">Scan sample with DLP overlay</button></div>
-      </section>
+      <section class="section-block partnership-block" id="partnerships"><div class="section-intro"><div><span class="section-kicker">08 / PARTNERSHIP DESIGNER</span><h2>Bring the hard case.</h2></div><p>Tell us where authority breaks in your agent system. The backend queues a signed intake receipt so the next conversation starts with a precise problem, not a vague demo.</p></div><div class="partnership-layout"><div class="partner-aside"><div class="partner-index">P / 01</div><h3>Design partner intake</h3><p>Best for teams building agent platforms, sensitive workflows, or developer infrastructure that needs a testable human boundary.</p><ul><li>Map the risky side effect</li><li>Define the approval surface</li><li>Choose a conformance fixture</li></ul></div><form id="partnership-form" class="panel backend-form partnership-form"><div class="field-row"><label>team / partner<input name="partner" placeholder="Northstar Labs" required /></label><label>work email<input name="email" type="email" placeholder="team@company.com" required /></label></div><div class="field-row"><label>focus area<input name="focus" placeholder="support tools, finance, data" required /></label><label>partnership shape<select name="model"><option>design partner</option><option>integration partner</option><option>research partner</option></select></label></div><label>what should we help make enforceable?<textarea name="brief" placeholder="Describe the action, authority, or workflow you want to test …" required></textarea></label><button class="primary-button" type="submit">Queue partnership brief <span>↗</span></button><div class="form-result" id="partnership-result" aria-live="polite"></div></form></div></section>
+
+      <section class="trust-section" id="trust"><div><span class="section-kicker">09 / TRUST MODEL</span><h2>Make the boundary inspectable.</h2><p>Execucern is a pre-execution guard, not a claim of complete security. The reference layer is designed around exact actions, bounded authority, revocation, and independent tests.</p></div><div class="trust-list"><div><strong>01</strong><span>AI cannot grant itself more authority.</span></div><div><strong>02</strong><span>Approval is specific, expiring, and single-use.</span></div><div><strong>03</strong><span>Stop and revoke are boundary decisions, not prompt suggestions.</span></div><div><strong>04</strong><span>Costs and resource budgets remain outside model discretion.</span></div></div></section>
 
       <section class="cta-strip"><div><span class="section-kicker">OPEN SOURCE / MODEL AGNOSTIC</span><h2>Bring the boundary to your agent stack.</h2></div><a href="https://github.com/mubayyingcc-AI/execucern-firewall" target="_blank" rel="noreferrer" class="primary-button">Read the integration guide ↗</a></section>
-      <p class="disclaimer">This is a local browser simulation. It does not call LangChain, external APIs, databases, payment rails, or production tools. DLP patterns and entropy are heuristics—not a complete security or compliance guarantee.</p>
+      <p class="disclaimer">The product catalog, signing flow, partnership intake, and health state use live backend routes. The hostile tool-call console remains a browser-safe simulation and executes no external side effect. DLP patterns and entropy are heuristics—not a complete security or compliance guarantee.</p>
     </main>
     <script src="/app.js" type="module"></script>
   </body>
